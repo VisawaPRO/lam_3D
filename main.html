@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lamborghini Centenario</title>
+  <link rel="stylesheet" href="main.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <header class="topbar">
+    <a href="index.html" class="logo">LAMBORGHINI</a>
+    <div class="actions">
+      <button class="btn" onclick="history.back()">BACK</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <model-viewer id="car"
+      src="lamborghini.glb"
+      ar
+      camera-controls
+      auto-rotate
+      camera-orbit="0deg 75deg 3m"
+      field-of-view="70deg"
+      min-camera-orbit="auto auto 2.5m"
+      shadow-intensity="1"
+      alt="Lamborghini Centenario 3D model">
+      
+    </model-viewer>
+
+    <section class="specs">
+      <h2>SPECIFICATIONS</h2>
+      <div class="spec-grid">
+        <div class="spec"><span class="k">Engine</span><span class="v">6.5L V12</span></div>
+        <div class="spec"><span class="k">Power</span><span class="v">770 HP</span></div>
+        <div class="spec"><span class="k">0-100 km/h</span><span class="v">2.8 s</span></div>
+        <div class="spec"><span class="k">Top Speed</span><span class="v">350 km/h</span></div>
+        <div class="spec"><span class="k">Weight</span><span class="v">1,520 kg</span></div>
+        <div class="spec"><span class="k">Price</span><span class="v">$1.9M</span></div>
+      </div>
+      <p class="desc">
+        The Lamborghini Centenario is a celebration of 100 years of innovation and design.
+        With a V12 engine delivering 770 horsepower, it offers unmatched performance
+        combined with striking futuristic aesthetics.
+      </p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© 2025 Lamborghini Tribute</span>
+    <a href="#" class="link">Official Website</a>
+  </footer>
+</body>
+</html>

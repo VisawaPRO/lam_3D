@@ -1,0 +1,155 @@
+:root{
+  --bg:#0a0b0e;
+  --grid:#101218;
+  --line:#1a1c24;
+  --text:#e8e9ef;
+  --muted:#a5a7b4;
+  --gold:#d4af37;
+  --gold-soft:#b4902f;
+  --glass: rgba(255,255,255,0.06);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%; margin:0; background:var(--bg); color:var(--text);}
+
+body{
+  font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, Arial;
+}
+
+.bg-grid{
+  position:fixed; inset:0; z-index:-2;
+  background:
+    linear-gradient(to bottom, rgba(212,175,55,0.07), transparent 35%),
+    radial-gradient(60% 60% at 50% 10%, rgba(212,175,55,0.10), transparent 55%),
+    repeating-linear-gradient(
+      to right,
+      var(--line) 0 1px, transparent 1px 80px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      var(--line) 0 1px, transparent 1px 80px
+    );
+  filter: saturate(1.1) brightness(0.9);
+}
+
+.topbar{
+  position:sticky; top:0; z-index:10;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 14px clamp(14px, 3vw, 28px);
+  background: linear-gradient(180deg, rgba(0,0,0,0.7), rgba(0,0,0,0.25));
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(212,175,55,0.25);
+}
+
+.logo{
+  font-family:'Orbitron', monospace;
+  letter-spacing:.22em;
+  color:var(--text); text-decoration:none;
+  font-weight:700;
+  display:inline-flex; align-items:center; gap:10px;
+  position:relative;
+}
+.logo::before{
+  content:''; width:10px; height:10px; border-radius:50%;
+  background: radial-gradient(circle at 30% 30%, var(--gold), var(--gold-soft));
+  box-shadow: 0 0 16px rgba(212,175,55,.7);
+  display:inline-block;
+}
+
+.actions{ display:flex; gap:10px; }
+.btn{
+  padding: 10px 14px;
+  border:1px solid var(--gold-soft);
+  background: color-mix(in oklab, black 85%, var(--gold) 15%);
+  color:var(--text);
+  border-radius: 999px;
+  cursor:pointer;
+  font-family:'Orbitron', monospace;
+  letter-spacing:.12em;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.btn:hover{ transform: translateY(-2px); border-color: var(--gold); }
+.btn:active{ transform: translateY(0); }
+
+.stage{
+  width:100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(12px,2.5vw,28px);
+  display:grid;
+  gap: clamp(16px, 3vw, 28px);
+}
+
+model-viewer#car{
+  width:100%;
+  height: 400px;
+  aspect-ratio: 16/9;
+  border-radius: 20px;
+  background:
+    radial-gradient(60% 100% at 50% 90%, rgba(212,175,55,0.08), transparent 70%),
+    linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.65));
+  border: 1px solid rgba(212,175,55,0.28);
+  box-shadow:
+    0 10px 40px rgba(0,0,0,0.6),
+    inset 0 0 80px rgba(212,175,55,0.05);
+  overflow:hidden;
+}
+
+.loading{
+  display:grid; place-items:center;
+  width:100%; height:100%;
+  color:var(--muted);
+  font-family:'Orbitron', monospace;
+  letter-spacing:.2em;
+}
+
+.specs{
+  border:1px solid rgba(212,175,55,0.28);
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  backdrop-filter: blur(6px);
+  border-radius: 18px;
+  padding: clamp(14px, 2.4vw, 24px);
+  box-shadow: inset 0 0 48px rgba(212,175,55,0.06);
+}
+
+.specs h2{
+  margin: 0 0 14px;
+  font-family:'Orbitron', monospace;
+  letter-spacing:.18em;
+  background: linear-gradient(180deg, var(--gold), var(--gold-soft));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  text-shadow: 0 0 18px rgba(212,175,55,0.25);
+}
+
+.spec-grid{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(160px, 1fr));
+  gap: 12px 18px;
+}
+.spec{
+  padding:12px 14px;
+  border:1px dashed rgba(212,175,55,0.35);
+  border-radius:12px;
+  background: rgba(0,0,0,0.35);
+}
+.spec .k{ color:var(--muted); font-size:14px; }
+.spec .v{ color:var(--text); font-weight:600; display:block; margin-top:4px; }
+
+.desc{
+  margin-top: 14px;
+  color: var(--text);
+  line-height:1.7;
+  opacity:.9;
+}
+
+.foot{
+  display:flex; justify-content:space-between; align-items:center;
+  padding: 24px clamp(14px, 3vw, 28px);
+  color:var(--muted);
+  border-top: 1px solid rgba(212,175,55,0.25);
+  background: linear-gradient(0deg, rgba(0,0,0,0.55), rgba(0,0,0,0.15));
+}
+.foot .link{
+  color: var(--gold); text-decoration: none; font-weight:600;
+}
+.foot .link:hover{ text-decoration: underline; }

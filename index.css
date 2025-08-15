@@ -1,0 +1,137 @@
+:root{
+  --bg:#0b0b0e;
+  --gold:#d4af37;
+  --gold-soft:#b4902f;
+  --text:#e9e9ef;
+  --glass: rgba(255,255,255,0.06);
+}
+
+*{box-sizing:border-box;}
+html,body{
+  height:100%;
+  margin:0;
+  background: var(--bg);
+  color:var(--text);
+  font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, Arial;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.3); /* หรือ gradient ตามชอบ */
+  z-index: -1; /* อยู่เหนือ video แต่ใต้เนื้อหา */
+}
+
+.bg-video {
+  position: fixed;   /* อยู่กับ viewport */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* ครอบเต็มพื้นที่ */
+  z-index: -2;       /* อยู่ใต้ overlay และเนื้อหา */
+  filter: brightness(0.35); /* ทำสีจางลง */
+}
+
+
+.intro{
+  min-height:100dvh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  position:relative;
+  z-index: 1; /* อยู่บน overlay และ video */
+  padding: clamp(16px, 3vw, 40px);
+}
+
+#brand{
+  font-family:'Orbitron', monospace;
+  letter-spacing: clamp(0.2rem,1.2vw,0.8rem);
+  font-weight:700;
+  font-size: clamp(36px, 8vw, 120px);
+  margin:0;
+  display:flex; gap: clamp(6px, 0.8vw, 14px);
+  text-shadow: 0 0 12px rgba(212,175,55,0.25), 0 0 40px rgba(212,175,55,0.12);
+  user-select:none;
+}
+
+#brand .char{
+  opacity:0; transform: translateY(16px) scale(0.96);
+  filter: blur(6px);
+  background: linear-gradient(180deg, var(--gold) 0%, var(--gold-soft) 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  position:relative;
+}
+
+#brand .char.reveal{
+  animation: rise 600ms cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+@keyframes rise{
+  0%{opacity:0; transform: translateY(16px) scale(0.96); filter: blur(6px);}
+  60%{opacity:1; transform: translateY(-4px) scale(1.02); filter: blur(0);}
+  100%{opacity:1; transform: translateY(0) scale(1); filter: blur(0);}
+}
+
+#brand .char::after{
+  content:'';
+  position:absolute; left:0; right:0; bottom:-10%;
+  height:2px; opacity:.0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+#brand .char.reveal::after{
+  animation: sweep 700ms 120ms ease-out both;
+}
+
+@keyframes sweep{
+  0%{opacity:0; transform: translateX(-40%) scaleX(0.2);}
+  100%{opacity:.9; transform: translateX(0) scaleX(1);}
+}
+
+.hint{
+  margin-top: clamp(10px,1.5vw,18px);
+  font-size: clamp(12px,2.2vw,16px);
+  opacity:.8;
+  backdrop-filter: blur(2px);
+  z-index:1; /* อยู่บน overlay */
+}
+
+.skip-btn{
+  position:fixed; bottom: clamp(18px,3.2vw,28px); right: clamp(18px,3.2vw,28px);
+  padding: 12px 20px;
+  border:1px solid var(--gold-soft);
+  background: color-mix(in oklab, black 85%, var(--gold) 15%);
+  color:var(--text);
+  border-radius: 999px;
+  cursor:pointer;
+  font-family:'Orbitron', monospace;
+  letter-spacing:.18em;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  box-shadow: 0 0 0 0 rgba(212,175,55,0.3);
+  isolation:isolate;
+  z-index:1; /* อยู่บน overlay และ video */
+}
+
+.skip-btn:hover{ transform: translateY(-2px); border-color: var(--gold); }
+.skip-btn:active{ transform: translateY(0); }
+
+.ring{
+  position:absolute; inset:0; border-radius:999px; pointer-events:none;
+  border:1px solid rgba(212,175,55,.3);
+  animation: pulse 2.4s infinite ease-out;
+  z-index:0;
+}
+.ring-2{ animation-delay: 1.2s; }
+
+@keyframes pulse{
+  0%{transform: scale(1); opacity:.75;}
+  100%{transform: scale(1.6); opacity:0;}
+}
+
+@media (max-width:480px){
+  #brand{ gap:8px; }
+}
